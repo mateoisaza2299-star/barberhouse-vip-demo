@@ -145,6 +145,39 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .note{font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:var(--r);padding:8px 12px;margin-bottom:12px}
 .done-box{border:1px solid var(--ok);border-radius:var(--r);padding:20px;max-width:520px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hang,.lights i{animation:none}#snow{display:none}}
+
+.navbar{max-width:1200px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--bone);padding:12px;border-radius:var(--r);width:100%;display:flex;gap:8px;align-items:center;justify-content:center}
+.ghost:hover{border-color:var(--brass)}.ghost.sm{width:auto;padding:8px 14px;font-size:13px}
+.link{background:none;border:0;color:var(--brass2);padding:4px 0;text-decoration:underline;display:inline-flex;gap:6px;align-items:center}
+.logo{display:block;background:none;border:0;padding:0;cursor:pointer}
+.blist{display:grid;gap:10px}
+.brow{display:flex;align-items:center;gap:14px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(90deg,#1b1810,var(--panel))}
+.brow:hover{border-color:var(--brass)}.brow.any{border-style:dashed;border-color:var(--brass)}
+.avatar.big{width:56px;height:56px;font-size:22px;flex:none}.avatar.big svg{width:26px;height:26px}
+.brow .bt{display:grid;gap:3px;flex:1;min-width:0}.brow .bt b{font-size:18px}.brow small{color:var(--mute)}
+.pill{display:inline-flex;gap:6px;align-items:center;width:fit-content;font-size:12px;font-weight:700;color:#bfe9cf;background:#14301f;border-radius:99px;padding:3px 10px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#58c783}
+.brow .ver{flex:none;background:linear-gradient(180deg,#d8b45a,#b98f35);color:#1a1408;font-weight:700;padding:8px 16px;border-radius:99px}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.phone{display:flex;gap:8px}.phone .pre{display:grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-weight:700}.phone input{flex:1}
+.tip{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--panel)}.tip ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}.tip b svg{color:var(--brass);margin-right:6px}
+.form{max-width:none}.fld input[aria-invalid=true]{border-color:var(--bad)}
+.legal{font-size:12px;color:var(--mute);margin:10px 0 0;text-align:center}
+.done-box .btns{display:grid;gap:8px;margin-top:14px}
+.sum li.svc small{display:block;color:var(--mute);font-size:12px}
+.sum li.k span:first-child{display:flex;gap:8px;align-items:flex-start}.sum li.k svg{margin-top:3px}
+.sum .when{display:grid}.sum .when span{color:var(--mute)}.sum .avatar{width:24px;height:24px;font-size:12px;border-width:1px}
+.up .body{text-align:left}.up h2{text-align:center;margin:0;font-size:24px}.big-i{display:grid;place-items:center;font-size:44px;color:var(--brass2)}
+.up .help{margin:0}.ok{color:var(--ok)}
+.cmp{display:flex;align-items:center;gap:8px}.cmp>div{flex:1;border:1px solid var(--line);border-radius:var(--r);padding:10px;display:grid;gap:2px}
+.cmp .now{border-color:var(--brass);background:#241e10}.cmp small{font-size:10px;letter-spacing:.14em;color:var(--mute)}.cmp span{font-weight:700;font-size:18px}.cmp .arr{flex:none;color:var(--brass2);border:0;padding:0}
+.gains{list-style:none;margin:0;padding:0;display:grid;gap:6px}.gains li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);color:var(--bone)}.gains svg{color:var(--ok)}
+.label{margin:14px 0 6px}
+.cta{display:flex;gap:8px;align-items:center;justify-content:center}
+@media(max-width:600px){.brow{flex-wrap:wrap}.brow .ver{margin-left:70px}}
+[hidden]{display:none!important}
+.sum .avatar{display:inline-grid;place-items:center;line-height:1;flex:none}
 </style>
 </head>
 <body>
@@ -167,6 +200,13 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
  <symbol id="i-gents" viewBox="0 0 24 24"><path d="M9 3l3 3 3-3 3 4-3 3v11H9V10L6 7z"/></symbol>
  <symbol id="i-ladies" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 18h6"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2.500 1.500-2.500H17a4 4 0 0 0 4-4C21 6.500 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="15" cy="7.500" r="1"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></symbol>
+ <symbol id="i-studio" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 9v9M9 9v9M15 9v9M19 9v9M3 20h18M3 9h18"/></symbol>
+ <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
 </defs></svg>
 
 <header class="hero">
@@ -182,7 +222,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <span class="shield"><span class="tag">BONO $500.000</span><b class="t">PRÓTESIS<br>CON FRONTAL</b><s>Antes $1.700.000</s><span class="n">$1.200.000</span><span class="free">VALORACIÓN GRATIS</span><small>Hasta el 31 de dic.</small></span>
   </button>
 
-  <div class="logo" role="img" aria-label="Barber House VIP">
+  <button class="logo" id="homeLogo" type="button" aria-label="Barber House VIP, ir al menú principal">
     <svg viewBox="0 0 128 128" aria-hidden="true">
       <rect x="22" y="22" width="84" height="84" transform="rotate(45 64 64)" fill="#0b0b0d" stroke="#c9a24a" stroke-width="3"/>
       <rect x="31" y="31" width="66" height="66" transform="rotate(45 64 64)" fill="none" stroke="#c9a24a" stroke-width="1"/>
@@ -196,13 +236,14 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <rect x="2" y="56" width="92" height="20" rx="10" fill="#f5f1e8"/>
       <circle cx="80" cy="10" r="9" fill="#f5f1e8"/>
     </svg>
-  </div>
+  </button>
   <div class="kicker">BARBER HOUSE VIP</div>
-  <h1>Reserva tu cita</h1>
-  <p class="sub">Mosquera · Escoge tu servicio, tu barbero y la hora que prefieras</p>
+  <h1 id="title">Reserva tu cita</h1>
+  <p class="sub" id="subtitle">Mosquera · Escoge tu servicio, tu barbero y la hora que prefieras</p>
   <div class="trust"><span><svg class="i"><use href="#i-star"/></svg>Barberos expertos</span><span><svg class="i"><use href="#i-clock"/></svg>Sin filas</span><span><svg class="i"><use href="#i-check"/></svg>Confirmación al instante</span></div>
 </header>
 
+<div class="navbar" id="navBar"><button class="ghost sm" id="navBack" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Volver</button><button class="ghost sm" id="navHome" type="button" hidden style="margin-left:auto"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg> Menú principal</button></div>
 <nav class="steps" aria-label="Pasos de la reserva" id="steps"></nav>
 <main class="wrap">
   <section id="stage" aria-live="polite"></section>
@@ -210,18 +251,21 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
     <h2 class="serif">Tu reserva</h2>
     <ul class="sum" id="sum"></ul>
     <div class="total"><span>Total</span><b id="total">$0</b></div>
-    <p style="color:var(--mute);font-size:12px;margin:0 0 10px">Pagas en la barbería. <span id="dur"></span></p>
+    <p style="color:var(--mute);font-size:12px;margin:0 0 10px">Pagas en la barbería.</p>
     <button class="cta" id="go" disabled>Continuar</button>
+    <p class="legal" id="legal" hidden>Al tocar <b>Agendar mi cita</b> aceptas el tratamiento de tus datos (Ley 1581 de 2012) y nuestra política de reservas. <button class="link" data-policy type="button">Ver política</button></p>
   </aside>
 </main>
 <div class="mini"><div><b id="mCount">0 servicios</b><div style="color:var(--mute);font-size:12px" id="mTotal">$0</div></div><button class="cta" id="go2" disabled>Continuar</button></div>
-<dialog id="dlg"></dialog>
+<dialog id="dlg"></dialog><dialog id="upd" aria-label="Mejora tu servicio"></dialog><dialog id="pol"></dialog>
 
 <script>
 const CATS={cortes:'Cortes',barba:'Barba',combos:'Combos',facial:'Facial y cejas',protesis:'Prótesis capilar'};
-const CI={cortes:'i-cut',barba:'i-beard',combos:'i-combo',facial:'i-face',protesis:'i-hair'};
+const CATS_D={color:'Color y cuidado'};
+const CI={cortes:'i-cut',barba:'i-beard',combos:'i-combo',facial:'i-face',protesis:'i-hair',color:'i-palette'};
 const TN={std:'Estándar',vip:'VIP',luxury:'Luxury',signature:'Signature'};
 const RAW=[
+
 ['Corte VIP','cortes',50000,60,'vip',['Corte con orientación de estilo','Lavado','Masaje capilar con araña'],'popular'],
 ['Asesoría de Imagen Elite','cortes',195000,180,'signature',['Estudio de visagismo','Personalidad y autoestima']],
 ['Corte Cabello Estándar','cortes',40000,45,'std',['Corte de cabello','Lavado','Masaje capilar']],
@@ -270,126 +314,201 @@ const RAW=[
 ['Mantenimiento + Corte VIP Prótesis','protesis',75000,75,'vip',['Mantenimiento esencial','Corte de integración lateral'],'studio'],
 ['Combo VIP Mantenimiento + Barba','protesis',110000,120,'vip',['Corte de integración','Barba'],'studio'],
 ['Combo Luxury Mantenimiento + Barba','protesis',125000,120,'luxury',['Todo lo del VIP','Barba completa','Hombro y rostro'],'studio'],
-['Combo Signature Corte + Mantenimiento + Barba','protesis',155000,150,'signature',['Todo lo del Luxury','Mascarilla puntos negros','Parche de colágeno'],'studio']
+['Combo Signature Corte + Mantenimiento + Barba','protesis',155000,150,'signature',['Todo lo del Luxury','Mascarilla puntos negros','Parche de colágeno'],'studio'],
+['Corte Dama','color',40000,30,'std',[]],
+['Tinte Caballero','color',130000,120,'std',['Tintura en cabello','Masaje capilar','Lavado']],
+['Cepillado Dama','color',45000,60,'std',['Lavado','Cepillado y secado profesional','Acabado con brillo']],
+['Tintura Cabello Dama','color',230000,240,'std',['Lavado','Tintura de cabello','Masaje capilar']]
 ];
 const S=RAW.map((a,i)=>({id:i,slug:a[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),n:a[0],c:a[1],p:a[2],m:a[3],t:a[4],inc:a[5],tag:a[6]||'',label:a[7]||'',was:a[8]||0}));
-/* DEMO: nombres de barberos de ejemplo. Reemplazar por el equipo real. */
-const B=[{id:0,n:'Barbero A',r:'Cortes y fade'},{id:1,n:'Barbero B',r:'Barba y afeitado'},{id:2,n:'Barbero C',r:'Studio Signature'},{id:3,n:'Barbero D',r:'Prótesis capilar'}];
+const byName=n=>S.find(s=>s.n===n);
+/* Sugerencias de mejora de servicio (misma familia, siguiente nivel) */
+const UP={'Corte Cabello Estándar':'Corte VIP','Corte VIP':'Corte Luxury','Corte Luxury':'Corte Signature','Barba Completa':'Barba Luxury','Barba Luxury':'Barba Signature','Combo Corte + Barba Estándar':'Combo Corte + Barba Estándar VIP','Combo Corte + Barba Estándar VIP':'Corte + Barba Luxury','Corte + Barba Completa Estándar':'Corte + Barba Completa VIP','Corte + Barba Luxury':'Corte + Barba Signature','Luxury Experience':'Signature Experience','Asesoría de Imagen + Corte':'Asesoría de Imagen + Corte Luxury','Mantenimiento + Corte VIP Prótesis':'Mantenimiento + Corte Luxury','Mantenimiento + Corte Luxury':'Mantenimiento + Corte Signature'};
+/* DEMO: barberos de ejemplo. Reemplazar por el equipo real. */
+const B=[{id:0,n:'Angie',r:'Cortes y degradados'},{id:1,n:'Néstor',r:'Barba y afeitado'},{id:2,n:'Barbero C',r:'Studio Signature'},{id:3,n:'Barbero D',r:'Prótesis capilar'}];
 const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const money=n=>'$'+n.toLocaleString('es-CO');
 const dur=m=>(m>=60?Math.floor(m/60)+' h':'')+(m%60?(m>=60?' ':'')+m%60+' min':'');
-const store={get(){try{return JSON.parse(sessionStorage.getItem('bh2'))||{}}catch(e){return{}}},set(v){try{sessionStorage.setItem('bh2',JSON.stringify(v))}catch(e){}}};
+const f12=t=>{const h=Math.floor(t/60),m=String(t%60).padStart(2,'0');return `${h%12||12}:${m} ${h<12?'a. m.':'p. m.'}`};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const longDate=d=>cap(new Date(d+'T00:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}).replace(',',''));
+const store={get(){try{return JSON.parse(sessionStorage.getItem('bh3'))||{}}catch(e){return{}}},set(v){try{sessionStorage.setItem('bh3',JSON.stringify(v))}catch(e){}}};
 const saved=store.get();
-const st={step:1,mode:'svc',g:'m',cat:'all',sub:'all',q:'',sel:new Set(saved.sel||[]),barber:saved.barber??null,any:saved.any||false,date:null,time:null,data:{nombre:'',tel:'',email:'',nota:'',ok:false},sent:false};
+const fresh=()=>({nombre:'',tel:'',nota:''});
+const st={step:1,mode:'svc',g:'m',cat:'all',sub:'all',q:'',sel:new Set((saved.sel||[]).filter(i=>S[i])),barber:null,any:false,date:null,time:null,data:fresh(),errs:{},sent:null,seen:new Set()};
 const totals=()=>{const ch=[...st.sel].map(i=>S[i]);return{ch,tot:ch.reduce((a,s)=>a+s.p,0),mins:ch.reduce((a,s)=>a+s.m,0)}};
-const barberName=()=>st.any?'Cualquier barbero disponible':st.barber!=null?B[st.barber].n:null;
+const chosen=()=>st.any?'Cualquier profesional':st.barber!=null?B[st.barber].n:null;
 
-/* --- fechas y horarios (demo determinista) --- */
+/* --- disponibilidad de ejemplo (determinista, no es real) --- */
+const OPEN=9*60,CLOSE=20*60,STEP=15;
 const DAYS=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
-const dk=d=>d.toISOString().slice(0,10);
+const dk=d=>{const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%100}
-function slotsFor(d,mins){
-  const out=[],now=new Date();
-  for(let t=9*60;t+mins<=20*60;t+=30){
-    const when=new Date(d);when.setHours(0,t,0,0);
-    const taken=hash(dk(d)+t+(st.any?'x':st.barber))<28;
-    out.push({t,label:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),off:taken||when<=now});
-  }
-  return out;
+const busy=(b,day,t)=>hash(day+'|'+t+'|'+b)<10;
+function nowMin(day){const n=new Date();return dk(n)===day?n.getHours()*60+n.getMinutes()+30:-1}
+function freeBarbers(day,t,mins){
+  if(t<=nowMin(day)||t+mins>CLOSE)return[];
+  const ids=st.any||st.barber==null?B.map(b=>b.id):[st.barber];
+  return ids.filter(b=>{for(let x=t;x<t+mins;x+=STEP)if(busy(b,day,x))return false;return true});
 }
+function firstFree(bid,mins){
+  for(const d of DAYS){const day=dk(d);for(let t=OPEN;t+mins<=CLOSE;t+=STEP){
+    if(t<=nowMin(day))continue;
+    const ids=bid==null?B.map(b=>b.id):[bid];
+    if(ids.some(b=>{for(let x=t;x<t+mins;x+=STEP)if(busy(b,day,x))return false;return true}))return{day,t,today:day===dk(DAYS[0])};}}
+  return null;
+}
+const availText=bid=>{const m=totals().mins||30;const f=firstFree(bid,m);if(!f)return 'Sin horas por ahora';const tom=dk(DAYS[1]);const lead=f.today?'Hoy':f.day===tom?'Mañana':new Date(f.day+'T00:00').toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'}).replace('.','');return lead+' desde '+f12(f.t)};
 
 /* --- piezas visuales --- */
 function art(s){return `<div class="art"><svg viewBox="0 0 24 24" stroke-width="1.4" aria-hidden="true"><use href="#${CI[s.c]}"/></svg><img src="img/${s.slug}.webp" alt="" loading="lazy" onerror="this.remove()"></div>`}
 function price(s){return s.label?`<span class="price" style="font-size:13px">${s.label}</span>`:(s.was?`<span class="price"><s>${money(s.was)}</s>${money(s.p)}</span>`:`<span class="price">${money(s.p)}</span>`)}
 function card(s){const on=st.sel.has(s.id);return `<article class="card" data-sel="${on}">${s.tag==='popular'?'<span class="badge">Más pedido</span>':s.tag==='studio'?'<span class="badge sig">Studio</span>':''}${art(s)}<div class="info"><h3>${s.n}</h3><div class="meta"><span>${dur(s.m)} · ${TN[s.t]}</span>${price(s)}</div><div class="row"><button data-d="${s.id}" aria-label="Ver detalle de ${s.n}">Detalle</button><button class="add" data-a="${s.id}" aria-pressed="${on}">${on?'Quitar':'Escoger'}</button></div></div></article>`}
+const av=b=>`<span class="avatar" aria-hidden="true">${esc(b.n.replace('Barbero ','').charAt(0))}</span>`;
+function brow(b){const any=b==null;return `<button class="brow ${any?'any':''}" ${any?'data-any="1"':`data-b="${b.id}"`} aria-label="${any?'El que esté libre más pronto':b.n}"><span class="avatar big" aria-hidden="true">${any?icon('i-bolt'):esc(b.n.replace('Barbero ','').charAt(0))}</span><span class="bt"><b class="serif">${any?'El que esté libre más pronto':b.n}</b><small>${any?'Te damos la hora más cercana con cualquier barbero':b.r}</small><span class="pill"><i></i>${availText(any?null:b.id)}</span></span><span class="ver">${st.step===1?'Ver':'Elegir'}</span></button>`}
 
-/* --- pasos --- */
-const STEPS=['1. Servicios','2. Profesional','3. Fecha y hora','4. Tus datos'];
-function maxStep(){const{ch}=totals();let m=1;if(ch.length)m=2;if(ch.length&&barberName())m=3;if(m===3&&st.date&&st.time)m=4;return m}
-function renderSteps(){const m=maxStep();$('#steps').innerHTML=STEPS.map((s,i)=>`<button data-step="${i+1}" ${i+1===st.step?'aria-current="step"':''} class="${i+1<st.step?'done':''}" ${i+1>m?'disabled':''}>${s}</button>`).join('')}
-
+/* --- vistas --- */
+const STEPS=()=>['1. Servicios',(st.mode==='bar'&&chosen())?'2. '+chosen():'2. Profesional','3. Fecha y hora','4. Tus datos'];
+function maxStep(){const{ch}=totals();let m=1;if(ch.length&&(st.mode==='svc'||chosen()))m=st.mode==='bar'?3:2;if(ch.length&&chosen())m=3;if(m===3&&st.date&&st.time)m=4;return m}
+function renderSteps(){const m=maxStep(),L=STEPS();$('#steps').innerHTML=L.map((s,i)=>`<button data-step="${i+1}" ${i+1===st.step?'aria-current="step"':''} class="${i+1<st.step?'done':''}" ${i+1>m&&i+1!==2?'disabled':''} ${i+1===2&&st.mode==='bar'&&!chosen()?'disabled':''}>${s}</button>`).join('')}
+const pristine=()=>st.step===1&&st.mode==='svc'&&!chosen()&&st.cat==='all'&&st.sub==='all'&&!st.q&&st.g==='m';
+function backTarget(){
+  if(st.step===1)return st.mode==='bar'&&chosen()?{t:'Ver otros barberos',f:()=>{st.barber=null;st.any=false}}:null;
+  if(st.step===2)return{t:'Servicios',f:()=>go(1)};
+  if(st.step===3)return st.mode==='bar'?{t:'Servicios',f:()=>go(1)}:{t:'Profesional',f:()=>go(2)};
+  if(st.step===4)return st.sent?null:{t:'Fecha y hora',f:()=>go(3)};
+}
+function renderNav(){
+  const b=backTarget();$('#navBack').hidden=!b;if(b)$('#navBack').lastChild.textContent=' '+b.t;
+  $('#navHome').hidden=pristine();
+  $('#title').textContent=st.mode==='bar'&&chosen()&&!st.any?'Reserva con '+chosen():'Reserva tu cita';
+  $('#subtitle').textContent=st.mode==='bar'&&chosen()?'Mosquera · Escoge tu servicio y la hora que prefieras':'Mosquera · Escoge tu servicio, tu barbero y la hora que prefieras';
+}
 function viewServices(){
-  const q=st.q.trim().toLowerCase();
-  const L=S.filter(s=>(st.cat==='all'||s.c===st.cat)&&(st.sub==='all'||(st.sub==='pop'?s.tag==='popular':st.sub==='studio'?s.tag==='studio':s.t===st.sub))&&(!q||(s.n+' '+s.inc.join(' ')).toLowerCase().includes(q)));
+  const D=st.g==='d',q=st.q.trim().toLowerCase();
+  const pool=S.filter(s=>(s.c==='color')===D);
+  const L=pool.filter(s=>(st.cat==='all'||s.c===st.cat)&&(st.sub==='all'||(st.sub==='pop'?s.tag==='popular':st.sub==='studio'?s.tag==='studio':s.t===st.sub))&&(!q||(s.n+' '+s.inc.join(' ')).toLowerCase().includes(q)));
+  const C=D?CATS_D:CATS;
+  const head=`<div class="seg" role="group" aria-label="Cómo quieres reservar"><button data-mode="svc" aria-pressed="${st.mode==='svc'}">${icon('i-cut')} Por servicio</button><button data-mode="bar" aria-pressed="${st.mode==='bar'}">${icon('i-user')} Por barbero</button></div>`;
+  if(st.mode==='bar'&&!chosen())return `<h2 class="q serif" tabindex="-1">¿Con quién quieres tu cita?</h2><p class="help">Toca un barbero para ver sus servicios y sus horas libres.</p>${head}<div class="blist">${brow(null)}${B.map(brow).join('')}</div><p class="note">Barberos y horarios de ejemplo para la demo.</p>`;
   const pop=S.filter(s=>s.tag==='popular'||s.n==='Luxury Experience'||s.n==='Signature Experience');
-  const barberPick=st.mode==='bar'?`<div class="label">Escoge tu barbero</div><div class="barbers">${B.map(b=>`<button class="bcard" data-b="${b.id}" aria-pressed="${st.barber===b.id&&!st.any}"><span class="avatar" aria-hidden="true">${b.n.slice(-1)}</span><b>${b.n}</b><small>${b.r}</small></button>`).join('')}</div><div class="label">Y sus servicios</div>`:'';
-  return `<h2 class="q serif">¿Qué te vas a hacer hoy?</h2><p class="help">Toca tu servicio y sigue a escoger tu barbero.</p>
-  <p class="note">Propuesta de rediseño (demo). Precios y nombres tomados de la web actual solo como referencia. Los barberos y horarios son de ejemplo.</p>
+  return `<h2 class="q serif" tabindex="-1">${st.mode==='bar'?`¿Qué te vas a hacer${st.any?'':' con '+esc(chosen())}?`:'¿Qué te vas a hacer hoy?'}</h2><p class="help">${st.mode==='bar'?'Toca tu servicio y sigues a escoger la fecha y la hora.':'Toca tu servicio y sigues de una vez a escoger tu barbero.'}</p>
+  <p class="note">Propuesta de rediseño (demo). Precios y nombres tomados de la web actual solo como referencia.</p>
   <div class="perks"><span>${icon('i-cup')} Bebida de cortesía</span><span>${icon('i-hand')} Masaje incluido en cortes</span><span>${icon('i-card')} Pagas en la barbería</span></div>
-  <div class="seg" role="group" aria-label="Cómo quieres reservar"><button data-mode="svc" aria-pressed="${st.mode==='svc'}">${icon('i-cut')} Por servicio</button><button data-mode="bar" aria-pressed="${st.mode==='bar'}">${icon('i-user')} Por barbero</button></div>
-  ${barberPick}
-  ${st.mode==='svc'&&!q&&st.cat==='all'?`<div class="label">Lo que más nos piden</div><div class="rail">${pop.map(card).join('')}</div>`:''}
-  <div class="seg" role="group" aria-label="Público"><button data-g="m" aria-pressed="${st.g==='m'}">${icon('i-gents')} Servicios de caballeros</button><button data-g="d" aria-pressed="${st.g==='d'}">${icon('i-ladies')} Servicios de damas</button></div>
-  <div class="bar"><label class="sr" for="q">Buscar servicio</label><input id="q" type="search" placeholder="Buscar: corte, barba, masaje, limpieza" value="${st.q.replace(/"/g,'&quot;')}">
-  <div class="tabs" role="tablist" aria-label="Categorías">${[['all','Todos',S.length],...Object.entries(CATS).map(([k,v])=>[k,v,S.filter(s=>s.c===k).length])].map(([k,v,n])=>`<button role="tab" aria-selected="${st.cat===k}" data-c="${k}">${v}<small>${n}</small></button>`).join('')}</div>
-  <div class="chips" aria-label="Filtrar por nivel">${[['all','Todos'],['pop','Más pedidos'],['studio','Studio Signature'],['std','Estándar'],['vip','VIP'],['luxury','Luxury'],['signature','Signature']].map(([k,v])=>`<button aria-pressed="${st.sub===k}" data-s="${k}">${v}</button>`).join('')}</div></div>
-  <div class="grid">${st.g==='d'?'<p class="empty">El catálogo de damas se carga cuando el cliente lo entregue.</p>':L.length?L.map(card).join(''):'<p class="empty">Sin resultados. Prueba otra palabra.</p>'}</div>`;
+  ${head}
+  ${st.mode==='svc'&&!q&&st.cat==='all'&&!D?`<div class="label">Lo que más nos piden</div><div class="rail">${pop.map(card).join('')}</div>`:''}
+  <div class="seg" role="group" aria-label="Público"><button data-g="m" aria-pressed="${!D}">${icon('i-gents')} Servicios de caballeros</button><button data-g="d" aria-pressed="${D}">${icon('i-ladies')} Servicios de damas</button></div>
+  <div class="bar"><label class="sr" for="q">Buscar servicio</label><input id="q" type="search" placeholder="Buscar: corte, barba, masaje, limpieza" value="${esc(st.q)}">
+  <div class="tabs" role="tablist" aria-label="Categorías">${[['all','Todos',pool.length],...Object.entries(C).map(([k,v])=>[k,v,pool.filter(s=>s.c===k).length])].map(([k,v,n])=>`<button role="tab" aria-selected="${st.cat===k}" data-c="${k}">${v}<small>${n}</small></button>`).join('')}</div>
+  ${D?'':`<div class="chips" aria-label="Filtrar por nivel">${[['all','Todos'],['pop','Más pedidos'],['studio','Studio Signature'],['std','Estándar'],['vip','VIP'],['luxury','Luxury'],['signature','Signature']].map(([k,v])=>`<button aria-pressed="${st.sub===k}" data-s="${k}">${v}</button>`).join('')}</div>`}</div>
+  <div class="grid">${L.length?L.map(card).join(''):'<p class="empty">Sin resultados. Prueba otra palabra.</p>'}</div>${D?'<p class="note">Faltan 3 servicios de damas que aún no vi en la web de referencia.</p>':''}`;
 }
-function viewBarber(){return `<button class="back" data-step="1">Volver a servicios</button><h2 class="q serif">Escoge tu profesional</h2><p class="help">Con quién quieres tu servicio.</p>
- <div class="barbers"><button class="bcard" data-any="1" aria-pressed="${st.any}"><span class="avatar" aria-hidden="true">${icon('i-star')}</span><b>Cualquiera</b><small>El primero disponible</small></button>${B.map(b=>`<button class="bcard" data-b="${b.id}" aria-pressed="${st.barber===b.id&&!st.any}"><span class="avatar" aria-hidden="true">${b.n.slice(-1)}</span><b>${b.n}</b><small>${b.r}</small></button>`).join('')}</div>`}
-function viewDate(){const{mins}=totals();const sl=st.date?slotsFor(new Date(st.date+'T00:00'),mins):[];
- return `<button class="back" data-step="2">Volver a profesional</button><h2 class="q serif">Fecha y hora</h2><p class="help">Necesitas ${dur(mins)} libres. Horario de ejemplo: 9:00 a 20:00.</p>
- <div class="days" role="group" aria-label="Día">${DAYS.map(d=>`<button class="day" data-day="${dk(d)}" aria-pressed="${st.date===dk(d)}"><span>${d.toLocaleDateString('es-CO',{weekday:'short'})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('es-CO',{month:'short'})}</span></button>`).join('')}</div>
- ${st.date?`<div class="slots" role="group" aria-label="Hora">${sl.map(s=>`<button class="slot" data-time="${s.label}" aria-pressed="${st.time===s.label}" ${s.off?'disabled':''}>${s.label}</button>`).join('')}</div>`:'<p class="help" style="margin-top:12px">Escoge un día para ver los horarios.</p>'}`}
-function viewData(){const d=st.data;
- if(st.sent)return `<div class="done-box"><h2 class="q serif" style="color:var(--ok)">Reserva lista (demo)</h2><p>${d.nombre}, tu cita queda para el ${new Date(st.date+'T00:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})} a las ${st.time} con ${barberName()}. En esta demo no se envió nada a ningún servidor.</p><button class="cta" data-reset>Hacer otra reserva</button></div>`;
- return `<button class="back" data-step="3">Volver a fecha y hora</button><h2 class="q serif">Tus datos</h2><p class="help">Solo pedimos lo necesario para confirmar tu cita.</p>
- <form class="form" id="form" novalidate>
-  <div class="fld"><label for="f1">Nombre completo</label><input id="f1" name="nombre" autocomplete="name" required value="${d.nombre}"><span class="err" id="e1"></span></div>
-  <div class="fld"><label for="f2">Celular (WhatsApp)</label><input id="f2" name="tel" inputmode="tel" autocomplete="tel" required value="${d.tel}"><span class="err" id="e2"></span></div>
-  <div class="fld"><label for="f3">Correo (opcional)</label><input id="f3" name="email" type="email" autocomplete="email" value="${d.email}"><span class="err" id="e3"></span></div>
-  <div class="fld"><label for="f4">Nota para el barbero (opcional)</label><textarea id="f4" name="nota" rows="2" maxlength="200">${d.nota}</textarea></div>
-  <label class="check"><input type="checkbox" id="f5" ${d.ok?'checked':''}><span>Autorizo el tratamiento de mis datos para gestionar esta cita, según la política de privacidad (Ley 1581 de 2012).</span></label><span class="err" id="e5"></span>
-  <button class="cta" type="submit">Confirmar reserva</button></form>`}
+function viewBarber(){return `<h2 class="q serif" tabindex="-1">Escoge tu profesional</h2><p class="help">Con quién quieres tu servicio.</p><div class="blist">${brow(null).replace('El que esté libre más pronto','Cualquier profesional')}${B.map(brow).join('')}</div>`}
+function viewDate(){
+  const{mins}=totals();
+  let slots='';
+  if(st.date){const all=[];for(let t=OPEN;t+mins<=CLOSE;t+=STEP)all.push({t,ok:freeBarbers(st.date,t,mins).length>0});
+    const grp=[['Mañana',0,720],['Tarde',720,1080],['Noche',1080,1440]];
+    slots=grp.map(([n,a,z])=>{const g=all.filter(x=>x.t>=a&&x.t<z);return g.length?`<div class="label">${n}</div><div class="slots" role="group" aria-label="${n}">${g.map(x=>`<button class="slot" data-time="${x.t}" aria-pressed="${st.time===x.t}" ${x.ok?'':'disabled'}>${f12(x.t)}</button>`).join('')}</div>`:''}).join('');
+    if(!all.some(x=>x.ok))slots='<p class="empty">No hay horas libres ese día. Prueba otro.</p>';}
+  return `<h2 class="q serif" tabindex="-1">Fecha y hora</h2><p class="help">${st.date?'Escoge tu hora. Tu cita dura '+dur(mins)+'.':'Toque un día para empezar.'}</p>
+  <div class="days" role="group" aria-label="Día">${DAYS.map((d,i)=>`<button class="day" data-day="${dk(d)}" aria-pressed="${st.date===dk(d)}" aria-label="${longDate(dk(d))}"><span>${i===0?'Hoy':d.toLocaleDateString('es-CO',{weekday:'short'}).replace('.','')}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('es-CO',{month:'short'}).replace('.','')}</span></button>`).join('')}</div>${slots}`;
+}
+function viewData(){
+  const d=st.data,e=st.errs;
+  if(st.sent){const a=st.sent;return `<div class="done-box"><h2 class="q serif" tabindex="-1" style="color:var(--ok)">Cita agendada (demo)</h2><p>${esc(a.nombre)}, quedó tu cita para el <b>${longDate(a.day)}</b>, de <b>${f12(a.t)}</b> a <b>${f12(a.t+a.mins)}</b>, con <b>${esc(a.barber)}</b>.</p><p style="color:var(--mute)">En una web real te escribiríamos por WhatsApp para confirmar. En esta demo no se envió ningún dato.</p><div class="btns"><button class="cta" data-reset>Agendar otra cita</button><button class="ghost" data-reset>Volver al menú principal</button></div></div>`}
+  return `<div class="headrow"><h2 class="q serif" tabindex="-1">Tus datos</h2><button class="link" data-step="3">${icon('i-back')} Fecha y hora</button></div><p class="help">Te escribiremos por WhatsApp para confirmar tu cita.</p>
+  <form class="form" id="form" novalidate>
+   <div class="fld"><label for="f1">Nombre y apellido</label><input id="f1" autocomplete="name" placeholder="Ej: Juan Pérez" value="${esc(d.nombre)}" ${e.nombre?'aria-invalid="true" aria-describedby="e1"':''}><span class="err" id="e1" role="alert">${e.nombre||''}</span></div>
+   <div class="fld"><label for="f2">Celular (WhatsApp)</label><div class="phone"><span class="pre">+57</span><input id="f2" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="3001234567" value="${esc(d.tel)}" ${e.tel?'aria-invalid="true" aria-describedby="e2"':''}></div><span class="err" id="e2" role="alert">${e.tel||''}</span></div>
+   <div class="fld"><label for="f4">Nota para el barbero <small>(opcional)</small></label><textarea id="f4" rows="3" maxlength="200" placeholder="Ej: degradado bajo, traigo foto de referencia">${esc(d.nota)}</textarea></div>
+   <div class="tip"><b>${icon('i-clipboard')} Para tener en cuenta</b><ul><li>Puedes <b>cancelar o mover tu cita hasta 2 horas antes</b> desde el enlace que te damos al reservar.</li><li>Te esperamos <b>10 minutos</b>; después, el espacio puede pasar al turno.</li></ul></div>
+  </form>`;
+}
+function renderSummary(){
+  const{ch,tot,mins}=totals();const b=chosen();
+  const when=st.date&&st.time?`<b>${longDate(st.date)}</b><span>${f12(st.time)} – ${f12(st.time+mins)}</span>`:'Día y hora por escoger';
+  $('#sum').innerHTML=(ch.length?ch.map(s=>`<li class="svc"><span>${s.n}<small>${dur(s.m)}</small></span><span>${s.label||money(s.p)}${st.sent?'':`<button data-a="${s.id}" aria-label="Quitar ${s.n}">${icon('i-x')}</button>`}</span></li>`).join(''):'<li class="k">Aún no has escogido servicios.</li>')+
+   `<li class="k"><span>${b?(st.any?icon('i-bolt'):av(B[st.barber])):icon('i-user')}<span>${b||'Profesional por escoger'}</span></span></li><li class="k"><span>${icon('i-cal')}<span class="when">${when}</span></span></li>`;
+  $('#total').textContent=money(tot);
+  const ready=st.step===1?ch.length&&(st.mode==='svc'||chosen()):st.step===2?!!b:st.step===3?!!(st.date&&st.time):st.step===4&&!st.sent;
+  for(const id of['go','go2']){const el=$('#'+id);el.disabled=!ready||(st.sent&&st.step===4);
+    if(st.step===4&&!st.sent){el.type='submit';el.setAttribute('form','form');el.innerHTML=icon('i-check')+' Agendar mi cita'}
+    else{el.type='button';el.removeAttribute('form');el.textContent='Continuar'}}
+  $('#legal').hidden=!(st.step===4&&!st.sent);
+  $('#mCount').textContent=ch.length+(ch.length===1?' servicio':' servicios');$('#mTotal').textContent=money(tot)+(ch.length?' · '+dur(mins):'');
+  store.set({sel:[...st.sel]});
+}
+function render(){
+  const keepQ=document.activeElement&&document.activeElement.id==='q';
+  $('#stage').innerHTML=[viewServices,viewBarber,viewDate,viewData][st.step-1]();
+  if(keepQ){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+  renderSteps();renderNav();renderSummary();
+}
+function go(n){st.step=n;render();window.scrollTo({top:Math.max(0,$('#navBar').offsetTop-8)});const h=$('#stage .q');if(h)h.focus({preventScroll:true})}
+function home(){st.step=1;st.mode='svc';st.g='m';st.cat='all';st.sub='all';st.q='';st.barber=null;st.any=false;st.date=st.time=null;st.sent=null;render();window.scrollTo({top:0,behavior:'smooth'})}
+function next(){if(st.step===1)go(st.mode==='bar'?3:2);else if(st.step<4)go(st.step+1)}
 
-function renderSummary(){const{ch,tot,mins}=totals();const b=barberName();
- $('#sum').innerHTML=(ch.length?ch.map(s=>`<li><span>${s.n}</span><span>${s.label||money(s.p)}<button data-a="${s.id}" aria-label="Quitar ${s.n}">${icon('i-x')}</button></span></li>`).join(''):'<li class="k">Aún no has escogido servicios.</li>')+
- `<li class="k"><span>${icon('i-user')}${b||'Profesional por escoger'}</span></li><li class="k"><span>${icon('i-cal')}${st.date&&st.time?new Date(st.date+'T00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' · '+st.time:'Día y hora por escoger'}</span></li>`;
- $('#total').textContent=money(tot);$('#dur').textContent=ch.length?'Duración: '+dur(mins):'';
- const next=st.step===1?ch.length&&(st.mode==='bar'?(st.barber!=null):true):st.step===2?!!b:st.step===3?!!(st.date&&st.time):false;
- const lbl=st.step===4?'Completa tus datos':'Continuar';
- for(const id of['go','go2']){$('#'+id).disabled=!next||st.step===4;$('#'+id).textContent=lbl}
- $('#mCount').textContent=ch.length+(ch.length===1?' servicio':' servicios');$('#mTotal').textContent=money(tot)+(ch.length?' · '+dur(mins):'');
- store.set({sel:[...st.sel],barber:st.barber,any:st.any});
-}
-function render(){const keepQ=document.activeElement&&document.activeElement.id==='q';
- $('#stage').innerHTML=[viewServices,viewBarber,viewDate,viewData][st.step-1]();
- if(keepQ){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
- renderSteps();renderSummary();}
-function go(n){st.step=n;render();window.scrollTo({top:document.querySelector('.steps').offsetTop-8})}
-function next(){if(st.step===1){go(st.mode==='bar'&&st.barber!=null?3:2)}else go(st.step+1)}
+/* --- diálogos --- */
 function detail(id){const s=S[id],d=$('#dlg');const base=n=>n.replace(/ (Luxury|Signature|VIP|Estándar)/,'');
  const peers=S.filter(x=>x.c===s.c&&base(x.n)===base(s.n)&&x.id!==id);
  d.innerHTML=`<div class="dlg"><button class="x" aria-label="Cerrar" data-x>${icon('i-x')}</button>${art(s)}<div class="body"><h2 class="serif" style="margin:0">${s.n}</h2><div class="meta"><span>${dur(s.m)} · ${TN[s.t]}</span>${price(s)}</div>${s.inc.length?`<ul>${s.inc.map(i=>`<li>${i}</li>`).join('')}</ul>`:'<p style="color:var(--mute);margin:0">Consulta el detalle en la barbería.</p>'}${peers.length?`<div><div style="font-size:12px;color:var(--mute);margin-bottom:4px">Sube de nivel</div><div class="ladder">${peers.map(p=>`<button data-d="${p.id}">${TN[p.t]} · ${money(p.p)}</button>`).join('')}</div></div>`:''}<button class="cta" data-a="${s.id}" data-x>${st.sel.has(id)?'Quitar de mi reserva':'Escoger este servicio'}</button></div></div>`;
  d.showModal();}
-function promo(slug){st.step=1;st.g='m';st.cat='protesis';st.sub='all';st.q='';render();const el=[...document.querySelectorAll('[data-d]')].find(b=>S[+b.dataset.d].slug===slug);(el?el.closest('.card'):$('#stage')).scrollIntoView({block:'center'})}
-$('#promoSin').onclick=()=>promo('instalacion-protesis-sin-frontal');
-$('#promoCon').onclick=()=>promo('instalacion-protesis-con-frontal');
+function upsell(id){
+  const s=S[id],t=byName(UP[s.n]),d=$('#upd');const delta=t.p-s.p;
+  let gains=t.inc.filter(x=>!s.inc.some(y=>y.toLowerCase()===x.toLowerCase()));if(!gains.length)gains=t.inc;gains=gains.slice(0,5);
+  d.innerHTML=`<div class="dlg up"><button class="x" aria-label="Cerrar y continuar con ${esc(s.n)}" data-keep="${id}">${icon('i-x')}</button><div class="body"><span class="big-i">${icon('i-studio')}</span><h2 class="serif">¿Lo subes a ${t.n}?</h2><p class="help" style="text-align:center">Por solo <b class="ok">${money(delta)}</b> más ${t.tag==='studio'?'vives la experiencia en el Studio Signature.':'subes de nivel.'}</p>
+  <div class="cmp"><div class="was"><small>ESCOGISTE</small><b>${s.n}</b><span>${money(s.p)}</span></div><span class="arr">${icon('i-arrow')}</span><div class="now"><b>${t.n}</b><span>${money(t.p)}</span></div></div>
+  ${gains.length?`<div class="label">Lo que ganas</div><ul class="gains">${gains.map(g=>`<li>${icon('i-check')}${g}</li>`).join('')}</ul>`:''}
+  <button class="cta" data-take="${id}">${icon('i-studio')} Sí, quiero el ${t.n} · +${money(delta)}</button>
+  <p class="help" style="text-align:center;margin:6px 0">¿Seguro? Si prefieres, sigue con lo que escogiste:</p>
+  <button class="ghost" data-keep="${id}">${icon('i-check')} Continuar con el ${s.n} · ${money(s.p)}</button></div></div>`;
+ d.showModal();
+}
+function addService(id){
+  if(st.sel.has(id)){st.sel.delete(id);return render()}
+  const s=S[id];
+  if(UP[s.n]&&!st.seen.has(id)){st.seen.add(id);st.pending=id;return upsell(id)}
+  st.sel.add(id);render();
+}
+function policy(){const d=$('#pol');d.innerHTML=`<div class="dlg"><button class="x" aria-label="Cerrar" data-x>${icon('i-x')}</button><div class="body"><h2 class="serif" style="margin:0">Política de privacidad</h2><p class="note" style="margin:0">Texto de ejemplo para la demo. El negocio debe reemplazarlo por su política real y revisarla con un abogado.</p><ul><li><b>Responsable:</b> Barber House VIP, Mosquera.</li><li><b>Datos que pedimos:</b> nombre, celular y una nota opcional.</li><li><b>Para qué:</b> gestionar y confirmar tu cita por WhatsApp.</li><li><b>Tus derechos (Ley 1581 de 2012):</b> conocer, actualizar, rectificar y pedir la supresión de tus datos.</li><li><b>Conservación:</b> solo el tiempo necesario para la cita y sus obligaciones.</li></ul><button class="cta" data-x>Entendido</button></div></div>`;d.showModal()}
 
+/* --- eventos --- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const D=t.dataset;
- if(D.step){if(!t.disabled)go(+D.step);return}
- if(D.c){st.cat=D.c;render()}else if(D.s){st.sub=D.s;render()}else if(D.g){st.g=D.g;render()}
- else if(D.mode){st.mode=D.mode;render()}
- else if(D.a){const i=+D.a;st.sel.has(i)?st.sel.delete(i):st.sel.add(i);const pos=window.scrollY;render();window.scrollTo({top:pos})}
+ if(D.step){if(!t.disabled){if(+D.step===2&&st.mode==='bar'){st.barber=null;st.any=false;st.time=null;go(1)}else go(+D.step)}return}
+ if(D.c){st.cat=D.c;render()}else if(D.s){st.sub=D.s;render()}
+ else if(D.g){st.g=D.g;st.cat='all';st.sub='all';render()}
+ else if(D.mode){st.mode=D.mode;st.barber=null;st.any=false;st.time=null;render()}
+ else if(D.a){const pos=window.scrollY;addService(+D.a);if(!document.querySelector('dialog[open]'))window.scrollTo({top:pos})}
+ else if(D.take){const id=+D.take;st.pending=null;st.sel.add(byName(UP[S[id].n]).id);$('#upd').close();render()}
+ else if(D.keep){$('#upd').close()}
  else if(D.d){detail(+D.d);return}
- else if(D.b!==undefined){st.barber=+D.b;st.any=false;st.time=null;render();if(st.step===2)go(3)}
- else if(D.any){st.any=true;st.barber=null;st.time=null;render();go(3)}
+ else if(D.b!==undefined){st.barber=+D.b;st.any=false;st.time=null;st.step===2?go(3):go(1)}
+ else if(D.any){st.any=true;st.barber=null;st.time=null;st.step===2?go(3):go(1)}
  else if(D.day){st.date=D.day;st.time=null;render()}
- else if(D.time){st.time=D.time;render()}
- else if(D.reset!==undefined){st.sel.clear();st.barber=null;st.any=false;st.date=st.time=null;st.sent=false;st.data={nombre:'',tel:'',email:'',nota:'',ok:false};go(1)}
- if(t.hasAttribute('data-x'))$('#dlg').close();
+ else if(D.time){st.time=+D.time;render()}
+ else if(D.home!==undefined){home()}
+ else if(D.reset!==undefined){st.sel.clear();home();st.data=fresh()}
+ else if(t.id==='navBack'){const b=backTarget();if(b){b.f();if(st.step===1)render()}}
+ else if(t.id==='navHome'||t.id==='homeLogo'){home()}
+ else if(t.dataset.policy!==undefined){policy()}
+ if(t.hasAttribute('data-x'))t.closest('dialog').close();
 });
-$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
-document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;render()}});
+$('#upd').addEventListener('close',()=>{if(st.pending!=null){st.sel.add(st.pending);st.pending=null;render()}});
+for(const id of['dlg','upd','pol'])$('#'+id).addEventListener('click',e=>{if(e.target===e.currentTarget){e.currentTarget.close()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;render()}else if(e.target.id==='f2'){e.target.value=e.target.value.replace(/\D/g,'')}});
 document.addEventListener('submit',e=>{if(e.target.id!=='form')return;e.preventDefault();
- const v=n=>$('#'+n).value.trim();const d=st.data;d.nombre=v('f1');d.tel=v('f2');d.email=v('f3');d.nota=v('f4');d.ok=$('#f5').checked;
- const err={e1:d.nombre.length<3?'Escribe tu nombre completo.':'',e2:!/^\+?[0-9\s-]{7,15}$/.test(d.tel)?'Escribe un celular válido.':'',e3:d.email&&!/^\S+@\S+\.\S+$/.test(d.email)?'Correo no válido.':'',e5:d.ok?'':'Debes autorizar el tratamiento de datos.'};
- Object.entries(err).forEach(([k,m])=>$('#'+k).textContent=m);
- if(Object.values(err).some(Boolean)){const f=document.querySelector('.err:not(:empty)');if(f)f.closest('.fld,.check,form').querySelector('input,textarea')?.focus();return}
- st.sent=true;render()});
-['go','go2'].forEach(i=>$('#'+i).onclick=next);
+ const d=st.data;d.nombre=$('#f1').value.trim();d.tel=$('#f2').value.trim();d.nota=$('#f4').value.trim();
+ st.errs={nombre:d.nombre.split(/\s+/).filter(Boolean).length<2||d.nombre.length<5?'Escribe tu nombre y apellido.':'',tel:!/^3\d{9}$/.test(d.tel)?'Escribe un celular colombiano de 10 dígitos (empieza por 3).':''};
+ if(st.errs.nombre||st.errs.tel){render();const f=st.errs.nombre?$('#f1'):$('#f2');f.focus();return}
+ const{mins}=totals();const free=freeBarbers(st.date,st.time,mins);
+ if(!free.length){st.errs={};st.time=null;st.step=3;render();return}
+ const who=st.any?B[free[0]].n:chosen();
+ st.sent={nombre:d.nombre,day:st.date,t:st.time,mins,barber:who};st.errs={};render();window.scrollTo({top:Math.max(0,$('#navBar').offsetTop-8)});$('#stage .q')?.focus({preventScroll:true})});
+for(const i of['go','go2'])$('#'+i).addEventListener('click',()=>{if(st.step<4)next()});
 
 /* --- nieve (canvas propio, respeta movimiento reducido) --- */
 (function(){const c=$('#snow'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
