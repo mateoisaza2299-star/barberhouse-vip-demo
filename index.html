@@ -318,14 +318,18 @@ const RAW=[
 ['Corte Dama','color',40000,30,'std',[]],
 ['Tinte Caballero','color',130000,120,'std',['Tintura en cabello','Masaje capilar','Lavado']],
 ['Cepillado Dama','color',45000,60,'std',['Lavado','Cepillado y secado profesional','Acabado con brillo']],
-['Tintura Cabello Dama','color',230000,240,'std',['Lavado','Tintura de cabello','Masaje capilar']]
+['Tintura Cabello Dama','color',230000,240,'std',['Lavado','Tintura de cabello','Masaje capilar']],
+['Keratina sin Formol','color',235000,240,'std',['Lavado con shampoo sin sal','Aplicación de keratina sin formol','Retiro de keratina a los días','Sellado y planchado','Cuidado posterior']],
+['Repolarización','color',100000,60,'std',['Tratamiento que devuelve la hidratación','Suavidad y manejo al cabello','Lavado','Secado y acabado']],
+['Definición de Rizos','color',50000,60,'std',['Lavado','Producto para rizos','Técnica de definición','Secado con difusor']],
+['Trenzas','color',0,120,'std',['Diseño de trenzas a tu gusto','El valor final depende del diseño'],'','Según valoración']
 ];
 const S=RAW.map((a,i)=>({id:i,slug:a[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),n:a[0],c:a[1],p:a[2],m:a[3],t:a[4],inc:a[5],tag:a[6]||'',label:a[7]||'',was:a[8]||0}));
 const byName=n=>S.find(s=>s.n===n);
 /* Sugerencias de mejora de servicio (misma familia, siguiente nivel) */
 const UP={'Corte Cabello Estándar':'Corte VIP','Corte VIP':'Corte Luxury','Corte Luxury':'Corte Signature','Barba Completa':'Barba Luxury','Barba Luxury':'Barba Signature','Combo Corte + Barba Estándar':'Combo Corte + Barba Estándar VIP','Combo Corte + Barba Estándar VIP':'Corte + Barba Luxury','Corte + Barba Completa Estándar':'Corte + Barba Completa VIP','Corte + Barba Luxury':'Corte + Barba Signature','Luxury Experience':'Signature Experience','Asesoría de Imagen + Corte':'Asesoría de Imagen + Corte Luxury','Mantenimiento + Corte VIP Prótesis':'Mantenimiento + Corte Luxury','Mantenimiento + Corte Luxury':'Mantenimiento + Corte Signature'};
-/* DEMO: barberos de ejemplo. Reemplazar por el equipo real. */
-const B=[{id:0,n:'Angie',r:'Cortes y degradados'},{id:1,n:'Néstor',r:'Barba y afeitado'},{id:2,n:'Barbero C',r:'Studio Signature'},{id:3,n:'Barbero D',r:'Prótesis capilar'}];
+/* Barberos tomados de la web de referencia. Los horarios libres son simulados. */
+const B=[{id:0,n:'Kevin',r:'Studio Signature · Luxury y prótesis'},{id:1,n:'Emmanuel',r:''},{id:2,n:'Sebastián',r:''},{id:3,n:'Néstor',r:''},{id:4,n:'Adrián',r:''},{id:5,n:'Jaime',r:''},{id:6,n:'Camilo',r:''},{id:7,n:'David',r:''},{id:8,n:'Andrés',r:''},{id:9,n:'Angie',r:''},{id:10,n:'Harold',r:''}];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
@@ -367,7 +371,7 @@ function art(s){return `<div class="art"><svg viewBox="0 0 24 24" stroke-width="
 function price(s){return s.label?`<span class="price" style="font-size:13px">${s.label}</span>`:(s.was?`<span class="price"><s>${money(s.was)}</s>${money(s.p)}</span>`:`<span class="price">${money(s.p)}</span>`)}
 function card(s){const on=st.sel.has(s.id);return `<article class="card" data-sel="${on}">${s.tag==='popular'?'<span class="badge">Más pedido</span>':s.tag==='studio'?'<span class="badge sig">Studio</span>':''}${art(s)}<div class="info"><h3>${s.n}</h3><div class="meta"><span>${dur(s.m)} · ${TN[s.t]}</span>${price(s)}</div><div class="row"><button data-d="${s.id}" aria-label="Ver detalle de ${s.n}">Detalle</button><button class="add" data-a="${s.id}" aria-pressed="${on}">${on?'Quitar':'Escoger'}</button></div></div></article>`}
 const av=b=>`<span class="avatar" aria-hidden="true">${esc(b.n.replace('Barbero ','').charAt(0))}</span>`;
-function brow(b){const any=b==null;return `<button class="brow ${any?'any':''}" ${any?'data-any="1"':`data-b="${b.id}"`} aria-label="${any?'El que esté libre más pronto':b.n}"><span class="avatar big" aria-hidden="true">${any?icon('i-bolt'):esc(b.n.replace('Barbero ','').charAt(0))}</span><span class="bt"><b class="serif">${any?'El que esté libre más pronto':b.n}</b><small>${any?'Te damos la hora más cercana con cualquier barbero':b.r}</small><span class="pill"><i></i>${availText(any?null:b.id)}</span></span><span class="ver">${st.step===1?'Ver':'Elegir'}</span></button>`}
+function brow(b){const any=b==null;return `<button class="brow ${any?'any':''}" ${any?'data-any="1"':`data-b="${b.id}"`} aria-label="${any?'El que esté libre más pronto':b.n}"><span class="avatar big" aria-hidden="true">${any?icon('i-bolt'):esc(b.n.replace('Barbero ','').charAt(0))}</span><span class="bt"><b class="serif">${any?'El que esté libre más pronto':b.n}</b>${any?'<small>Te damos la hora más cercana con cualquier barbero</small>':(b.r?`<small>${b.r}</small>`:'')}<span class="pill"><i></i>${availText(any?null:b.id)}</span></span><span class="ver">${st.step===1?'Ver':'Elegir'}</span></button>`}
 
 /* --- vistas --- */
 const STEPS=()=>['1. Servicios',(st.mode==='bar'&&chosen())?'2. '+chosen():'2. Profesional','3. Fecha y hora','4. Tus datos'];
@@ -392,7 +396,7 @@ function viewServices(){
   const L=pool.filter(s=>(st.cat==='all'||s.c===st.cat)&&(st.sub==='all'||(st.sub==='pop'?s.tag==='popular':st.sub==='studio'?s.tag==='studio':s.t===st.sub))&&(!q||(s.n+' '+s.inc.join(' ')).toLowerCase().includes(q)));
   const C=D?CATS_D:CATS;
   const head=`<div class="seg" role="group" aria-label="Cómo quieres reservar"><button data-mode="svc" aria-pressed="${st.mode==='svc'}">${icon('i-cut')} Por servicio</button><button data-mode="bar" aria-pressed="${st.mode==='bar'}">${icon('i-user')} Por barbero</button></div>`;
-  if(st.mode==='bar'&&!chosen())return `<h2 class="q serif" tabindex="-1">¿Con quién quieres tu cita?</h2><p class="help">Toca un barbero para ver sus servicios y sus horas libres.</p>${head}<div class="blist">${brow(null)}${B.map(brow).join('')}</div><p class="note">Barberos y horarios de ejemplo para la demo.</p>`;
+  if(st.mode==='bar'&&!chosen())return `<h2 class="q serif" tabindex="-1">¿Con quién quieres tu cita?</h2><p class="help">Toca un barbero para ver sus servicios y sus horas libres.</p>${head}<div class="blist">${brow(null)}${B.map(brow).join('')}</div><p class="note">Los horarios libres son de ejemplo para la demo.</p>`;
   const pop=S.filter(s=>s.tag==='popular'||s.n==='Luxury Experience'||s.n==='Signature Experience');
   return `<h2 class="q serif" tabindex="-1">${st.mode==='bar'?`¿Qué te vas a hacer${st.any?'':' con '+esc(chosen())}?`:'¿Qué te vas a hacer hoy?'}</h2><p class="help">${st.mode==='bar'?'Toca tu servicio y sigues a escoger la fecha y la hora.':'Toca tu servicio y sigues de una vez a escoger tu barbero.'}</p>
   <p class="note">Propuesta de rediseño (demo). Precios y nombres tomados de la web actual solo como referencia.</p>
@@ -403,7 +407,7 @@ function viewServices(){
   <div class="bar"><label class="sr" for="q">Buscar servicio</label><input id="q" type="search" placeholder="Buscar: corte, barba, masaje, limpieza" value="${esc(st.q)}">
   <div class="tabs" role="tablist" aria-label="Categorías">${[['all','Todos',pool.length],...Object.entries(C).map(([k,v])=>[k,v,pool.filter(s=>s.c===k).length])].map(([k,v,n])=>`<button role="tab" aria-selected="${st.cat===k}" data-c="${k}">${v}<small>${n}</small></button>`).join('')}</div>
   ${D?'':`<div class="chips" aria-label="Filtrar por nivel">${[['all','Todos'],['pop','Más pedidos'],['studio','Studio Signature'],['std','Estándar'],['vip','VIP'],['luxury','Luxury'],['signature','Signature']].map(([k,v])=>`<button aria-pressed="${st.sub===k}" data-s="${k}">${v}</button>`).join('')}</div>`}</div>
-  <div class="grid">${L.length?L.map(card).join(''):'<p class="empty">Sin resultados. Prueba otra palabra.</p>'}</div>${D?'<p class="note">Faltan 3 servicios de damas que aún no vi en la web de referencia.</p>':''}`;
+  <div class="grid">${L.length?L.map(card).join(''):'<p class="empty">Sin resultados. Prueba otra palabra.</p>'}</div>`;
 }
 function viewBarber(){return `<h2 class="q serif" tabindex="-1">Escoge tu profesional</h2><p class="help">Con quién quieres tu servicio.</p><div class="blist">${brow(null).replace('El que esté libre más pronto','Cualquier profesional')}${B.map(brow).join('')}</div>`}
 function viewDate(){
